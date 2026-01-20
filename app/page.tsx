@@ -1,65 +1,153 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import HowItWorks from "./components/HowItWorks";
+
+export default function Page() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "2rem",
+        backgroundColor: "#ffffff",
+      }}
+    >
+      <section
+        aria-labelledby="hero-title"
+        style={{
+          maxWidth: "960px",
+          width: "100%",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            color: "#B800E6",
+            fontWeight: 600,
+            letterSpacing: "0.05em",
+            marginBottom: "0.75rem",
+          }}
+        >
+          DEPENDABOT FOR APIS
+        </p>
+
+        <h1
+          id="hero-title"
+          style={{
+            fontSize: "2.5rem",
+            lineHeight: 1.2,
+            fontWeight: 700,
+            marginBottom: "1rem",
+          }}
+        >
+          Catch breaking API changes <br /> before production does
+        </h1>
+
+        <p
+          style={{
+            fontSize: "1.125rem",
+            color: "#374151",
+            maxWidth: "720px",
+            margin: "0 auto 2rem",
+          }}
+        >
+          Avanamy continuously monitors your APIs, detects breaking changes,
+          and shows exactly which code will break — before it impacts users.
+        </p>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "1rem",
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <button
+            style={{
+              backgroundColor: "#B800E6",
+              color: "#ffffff",
+              padding: "0.75rem 1.5rem",
+              borderRadius: "8px",
+              fontWeight: 600,
+              border: "none",
+              cursor: "pointer",
+            }}
+            aria-label="Request beta access"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Request Beta Access
+          </button>
+
+          <button
+            style={{
+              backgroundColor: "transparent",
+              color: "#00CCFF",
+              padding: "0.75rem 1.5rem",
+              borderRadius: "8px",
+              fontWeight: 600,
+              border: "2px solid #00CCFF",
+              cursor: "pointer",
+            }}
+            aria-label="Learn how Avanamy works"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
+            How It Works
+          </button>
+          <section className="mt-24 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-slate-900 text-center">
+    How Avanamy Works
+  </h2>
+
+  <p className="mt-4 text-slate-600 text-center max-w-2xl mx-auto">
+    Avanamy continuously monitors your APIs and your code so breaking changes
+    never reach production unnoticed.
+  </p>
+
+  <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="rounded-xl border border-slate-200 p-6 bg-white">
+      <h3 className="font-semibold text-slate-900">
+        1. Connect an API
+      </h3>
+      <p className="mt-2 text-slate-600 text-sm">
+        Upload an OpenAPI spec or let Avanamy automatically poll a live API.
+      </p>
     </div>
+
+    <div className="rounded-xl border border-slate-200 p-6 bg-white">
+      <h3 className="font-semibold text-slate-900">
+        2. Detect changes
+      </h3>
+      <p className="mt-2 text-slate-600 text-sm">
+        We detect breaking and non-breaking API changes as soon as they happen.
+      </p>
+    </div>
+
+    <div className="rounded-xl border border-slate-200 p-6 bg-white">
+      <h3 className="font-semibold text-slate-900">
+        3. Analyze impact
+      </h3>
+      <p className="mt-2 text-slate-600 text-sm">
+        Avanamy scans your repositories to find exactly which files and endpoints
+        are affected.
+      </p>
+    </div>
+
+    <div className="rounded-xl border border-slate-200 p-6 bg-white">
+      <h3 className="font-semibold text-slate-900">
+        4. Alert before prod
+      </h3>
+      <p className="mt-2 text-slate-600 text-sm">
+        Get notified before broken APIs reach users, deploys, or on-call rotations.
+      </p>
+    </div>
+  </div>
+</section>
+
+        </div>
+      </section>
+    </main>
   );
+  
 }
+
