@@ -1,21 +1,50 @@
-@import "tailwindcss/preflight";
+@tailwind base;
+@tailwind components;
 @tailwind utilities;
 
-/* Brand tokens — safe in v4 */
-:root {
-  --avanamy-purple: #b800e6;
-  --avanamy-blue: #00ccff;
-  --avanamy-green: #2ecc71;
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
-  --text-primary: #0f172a; /* slate-900 */
-  --text-secondary: #475569; /* slate-600 */
-  --bg-light: #ffffff;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased;
+  }
+
+  /* Focus styles for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-avanamy-purple;
+  }
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg-light);
-  color: var(--text-primary);
+@layer components {
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 
+           bg-avanamy-purple text-white font-semibold rounded-lg
+           hover:bg-avanamy-purple-dark transition-colors duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-avanamy-purple focus-visible:ring-offset-2;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 
+           bg-white text-slate-900 font-semibold rounded-lg
+           border border-slate-200 hover:border-slate-300 hover:bg-slate-50
+           transition-colors duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 
+           text-slate-600 font-medium rounded-lg
+           hover:text-slate-900 hover:bg-slate-100
+           transition-colors duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2;
+  }
 }
