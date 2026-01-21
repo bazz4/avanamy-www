@@ -2,194 +2,295 @@ import React from "react";
 
 const AvanamyArchitectureDiagram = () => {
   return (
-    <div className="w-full bg-slate-950 p-8 font-mono text-sm">
+    <div className="w-full bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 p-8 md:p-12 font-mono text-sm">
       {/* Title */}
-      <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-white mb-2">Architecture Overview</h2>
-        <p className="text-slate-400">API Contract Intelligence Platform</p>
+      <div className="text-center mb-10">
+        <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">How Avanamy Works</h2>
+        <p className="text-slate-400 text-sm">Continuous API monitoring with code-level impact analysis</p>
       </div>
 
-      {/* Main Flow Container */}
-      <div className="flex flex-col gap-6">
-        {/* Row 1: External APIs + Your Code */}
-        <div className="flex justify-center gap-16">
-          {/* External APIs */}
-          <div className="flex flex-col items-center">
-            <div className="bg-slate-900/80 border-2 border-avanamy-blue/50 rounded-lg p-4 w-48 text-center">
-              <div className="text-avanamy-blue font-semibold mb-2">External APIs</div>
-              <div className="text-xs text-slate-400 space-y-1">
-                <div>Stripe</div>
-                <div>Twilio</div>
-                <div>GitHub</div>
-                <div className="text-slate-500">+ any OpenAPI spec</div>
-              </div>
-            </div>
-            <div className="w-0.5 h-6 bg-avanamy-blue/60"></div>
-            <svg className="w-4 h-4 text-avanamy-blue mt-2" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M8 12l-6-6h12z" />
-            </svg>
+      {/* Main Pipeline - Horizontal Flow */}
+      <div className="max-w-6xl mx-auto">
+        {/* Stage 1: Inputs */}
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-slate-700"></div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Inputs</span>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-slate-700 to-slate-700"></div>
           </div>
 
-          {/* Your Code */}
-          <div className="flex flex-col items-center">
-            <div className="bg-slate-900/80 border-2 border-avanamy-purple/50 rounded-lg p-4 w-48 text-center">
-              <div className="text-avanamy-purple font-semibold mb-2">Your Codebase</div>
-              <div className="text-xs text-slate-400 space-y-1">
-                <div>GitHub Repositories</div>
-                <div className="text-slate-500">JS/TS, Python, Go,</div>
-                <div className="text-slate-500">Java, C#, Ruby, PHP</div>
-              </div>
-            </div>
-            <div className="w-0.5 h-6 bg-avanamy-purple/60"></div>
-            <svg className="w-4 h-4 text-avanamy-purple mt-2" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M8 12l-6-6h12z" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Row 2: Avanamy Core - Two Parallel Processes */}
-        <div className="bg-slate-900 border border-slate-700 rounded-xl p-6 mx-auto max-w-4xl">
-          <div className="text-center text-avanamy-purple font-bold mb-6 text-lg">AVANAMY</div>
-
-          <div className="flex justify-center gap-8">
-            {/* Left Process: API Monitoring */}
-            <div className="flex flex-col items-center gap-3 flex-1">
-              <div className="bg-slate-900/70 border border-avanamy-blue/50 rounded-lg p-3 w-full max-w-xs">
-                <div className="text-avanamy-blue font-semibold text-center text-xs mb-2">1. MONITOR</div>
-                <div className="text-xs text-slate-400 text-center">
-                  Poll OpenAPI specs automatically
+          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {/* External APIs */}
+            <div className="group">
+              <div className="bg-slate-800/40 backdrop-blur border-2 border-avanamy-blue/40 rounded-xl p-5 hover:border-avanamy-blue/60 transition-all hover:shadow-lg hover:shadow-avanamy-blue/20">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-2 h-2 rounded-full bg-avanamy-blue animate-pulse"></div>
+                  <div className="text-avanamy-blue font-bold text-sm uppercase tracking-wider">External APIs</div>
+                </div>
+                <div className="text-xs text-slate-400 space-y-2 pl-5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-600">→</span>
+                    <span>OpenAPI specs (JSON/YAML)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-600">→</span>
+                    <span>Live URL polling</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-600">→</span>
+                    <span>Authenticated endpoints</span>
+                  </div>
                 </div>
               </div>
-
-              <svg className="w-4 h-4 text-slate-500" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 12l-6-6h12z" />
-              </svg>
-
-              <div className="bg-slate-900/70 border border-avanamy-blue/50 rounded-lg p-3 w-full max-w-xs">
-                <div className="text-avanamy-blue font-semibold text-center text-xs mb-2">2. DETECT</div>
-                <div className="text-xs text-slate-400 text-center">
-                  Compare versions via SHA256 hash
-                </div>
-              </div>
-
-              <svg className="w-4 h-4 text-slate-500" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 12l-6-6h12z" />
-              </svg>
-
-              <div className="bg-slate-900/70 border border-avanamy-blue/50 rounded-lg p-3 w-full max-w-xs">
-                <div className="text-avanamy-blue font-semibold text-center text-xs mb-2">3. CLASSIFY</div>
-                <div className="text-xs text-slate-400 text-center">
-                  Breaking vs non-breaking changes
-                </div>
+              <div className="flex justify-center mt-3">
+                <div className="w-px h-6 bg-gradient-to-b from-avanamy-blue/60 to-transparent"></div>
               </div>
             </div>
 
-            {/* Center Divider */}
-            <div className="flex flex-col items-center justify-center">
-              <div className="w-px h-full bg-slate-700"></div>
-            </div>
-
-            {/* Right Process: Code Scanning */}
-            <div className="flex flex-col items-center gap-3 flex-1">
-              <div className="bg-slate-900/70 border border-avanamy-purple/50 rounded-lg p-3 w-full max-w-xs">
-                <div className="text-avanamy-purple font-semibold text-center text-xs mb-2">1. SCAN</div>
-                <div className="text-xs text-slate-400 text-center">
-                  Clone repos via GitHub App
+            {/* Your Code */}
+            <div className="group">
+              <div className="bg-slate-800/40 backdrop-blur border-2 border-avanamy-purple/40 rounded-xl p-5 hover:border-avanamy-purple/60 transition-all hover:shadow-lg hover:shadow-avanamy-purple/20">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-2 h-2 rounded-full bg-avanamy-purple animate-pulse"></div>
+                  <div className="text-avanamy-purple font-bold text-sm uppercase tracking-wider">Your Repositories</div>
+                </div>
+                <div className="text-xs text-slate-400 space-y-2 pl-5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-600">→</span>
+                    <span>GitHub integration</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-600">→</span>
+                    <span>Multi-language support</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-600">→</span>
+                    <span>Automatic code scanning</span>
+                  </div>
                 </div>
               </div>
-
-              <svg className="w-4 h-4 text-slate-500" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 12l-6-6h12z" />
-              </svg>
-
-              <div className="bg-slate-900/70 border border-avanamy-purple/50 rounded-lg p-3 w-full max-w-xs">
-                <div className="text-avanamy-purple font-semibold text-center text-xs mb-2">2. EXTRACT</div>
-                <div className="text-xs text-slate-400 text-center">
-                  Find API calls (fetch, axios, etc.)
-                </div>
-              </div>
-
-              <svg className="w-4 h-4 text-slate-500" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 12l-6-6h12z" />
-              </svg>
-
-              <div className="bg-slate-900/70 border border-avanamy-purple/50 rounded-lg p-3 w-full max-w-xs">
-                <div className="text-avanamy-purple font-semibold text-center text-xs mb-2">3. MAP</div>
-                <div className="text-xs text-slate-400 text-center">
-                  Endpoint -&gt; file -&gt; line number
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Converging arrows */}
-          <div className="flex justify-center mt-4">
-            <div className="flex items-end gap-2">
-              <div className="w-16 h-0.5 bg-avanamy-blue/60 transform -skew-y-12 origin-right"></div>
-              <svg className="w-4 h-4 text-avanamy-purple" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 12l-6-6h12z" />
-              </svg>
-              <div className="w-16 h-0.5 bg-avanamy-purple/60 transform skew-y-12 origin-left"></div>
-            </div>
-          </div>
-
-          {/* Impact Analysis - The Core Value */}
-          <div className="mt-6 bg-red-950 border-2 border-red-700 rounded-lg p-4 mx-auto max-w-md">
-            <div className="text-red-400 font-bold text-center mb-2">IMPACT ANALYSIS</div>
-            <div className="text-xs text-slate-300 text-center">
-              Match breaking changes -&gt; affected code
-            </div>
-            <div className="mt-3 bg-slate-950 rounded p-2 text-xs font-mono">
-              <div className="text-slate-200">DELETE /v1/charges removed</div>
-              <div className="text-slate-400 mt-1">
-                -&gt; <span className="text-avanamy-blue">billing.ts</span>:
-                <span className="text-slate-200">247</span>
-              </div>
-              <div className="text-slate-400">
-                -&gt; <span className="text-avanamy-blue">refunds.ts</span>:
-                <span className="text-slate-200">89</span>
+              <div className="flex justify-center mt-3">
+                <div className="w-px h-6 bg-gradient-to-b from-avanamy-purple/60 to-transparent"></div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Row 3: Outputs */}
-        <div className="flex justify-center">
-          <svg className="w-4 h-4 text-avanamy-purple" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 12l-6-6h12z" />
-          </svg>
+        {/* Stage 2: Processing Engine */}
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-6">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-slate-700"></div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avanamy Engine</span>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-slate-700 to-slate-700"></div>
+          </div>
+
+          <div className="relative bg-slate-800/60 backdrop-blur border border-slate-700/50 rounded-2xl p-6 md:p-8 shadow-2xl">
+            {/* Accent corners */}
+            <div className="absolute top-0 left-0 w-20 h-20 border-l-2 border-t-2 border-avanamy-purple rounded-tl-2xl"></div>
+            <div className="absolute bottom-0 right-0 w-20 h-20 border-r-2 border-b-2 border-avanamy-blue rounded-br-2xl"></div>
+
+            <div className="grid md:grid-cols-3 gap-6 relative z-10">
+              {/* Monitor & Detect */}
+              <div className="space-y-4">
+                <div className="bg-slate-900/70 border border-avanamy-blue/30 rounded-lg p-4 hover:border-avanamy-blue/50 transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-avanamy-blue"></div>
+                    <div className="text-avanamy-blue font-bold text-xs uppercase">1. Monitor</div>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    Continuous polling of API specs
+                  </div>
+                </div>
+                <div className="flex justify-center">
+                  <svg className="w-4 h-4 text-slate-600" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 12l-6-6h12z" />
+                  </svg>
+                </div>
+                <div className="bg-slate-900/70 border border-avanamy-blue/30 rounded-lg p-4 hover:border-avanamy-blue/50 transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-avanamy-blue"></div>
+                    <div className="text-avanamy-blue font-bold text-xs uppercase">2. Detect</div>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    SHA256 hash comparison
+                  </div>
+                </div>
+              </div>
+
+              {/* Arrow from column 1 to column 2 */}
+              <div className="hidden md:flex absolute left-[33%] top-1/2 -translate-x-1/2 -translate-y-1/2 items-center z-0">
+                <svg className="w-6 h-6 text-slate-600" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M12 8l-6-6v12z" />
+                </svg>
+              </div>
+
+              {/* Classify & Diff */}
+              <div className="space-y-4">
+
+                <div className="bg-slate-900/70 border border-[rgba(92,102,242,0.4)] rounded-lg p-4 hover:border-[rgba(92,102,242,0.6)] transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#5C66F2]"></div>
+                    <div className="text-[#5C66F2] font-bold text-xs uppercase">3. Diff</div>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    Version comparison & changelog
+                  </div>
+                </div>
+                <div className="flex justify-center">
+                  <svg className="w-4 h-4 text-slate-600" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 12l-6-6h12z" />
+                  </svg>
+                </div>
+                <div className="bg-slate-900/70 border border-[rgba(92,102,242,0.4)] rounded-lg p-4 hover:border-[rgba(92,102,242,0.6)] transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#5C66F2]"></div>
+                    <div className="text-[#5C66F2] font-bold text-xs uppercase">4. Classify</div>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    Breaking vs non-breaking
+                  </div>
+                </div>
+              </div>
+
+              {/* Arrow from column 2 to column 3 */}
+              <div className="hidden md:flex absolute left-[66.66%] top-1/2 -translate-x-1/2 -translate-y-1/2 items-center z-0">
+                <svg className="w-6 h-6 text-slate-600" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M12 8l-6-6v12z" />
+                </svg>
+              </div>
+
+              {/* Scan & Map */}
+              <div className="space-y-4">
+                <div className="bg-slate-900/70 border border-avanamy-purple/30 rounded-lg p-4 hover:border-avanamy-purple/50 transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-avanamy-purple"></div>
+                    <div className="text-avanamy-purple font-bold text-xs uppercase">5. Scan</div>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    AST analysis of repositories
+                  </div>
+                </div>
+                <div className="flex justify-center">
+                  <svg className="w-4 h-4 text-slate-600" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 12l-6-6h12z" />
+                  </svg>
+                </div>
+                <div className="bg-slate-900/70 border border-avanamy-purple/30 rounded-lg p-4 hover:border-avanamy-purple/50 transition-colors">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-avanamy-purple"></div>
+                    <div className="text-avanamy-purple font-bold text-xs uppercase">6. Map</div>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    Endpoint → file → line
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Convergence to Impact Analysis */}
+            <div className="mt-8 flex justify-center">
+              <div className="flex items-center gap-1">
+                <div className="w-16 h-px bg-gradient-to-r from-avanamy-blue/60 to-transparent"></div>
+                <svg className="w-5 h-5 text-red-400" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M8 12l-6-6h12z" />
+                </svg>
+                <div className="w-16 h-px bg-gradient-to-l from-avanamy-purple/60 to-transparent"></div>
+              </div>
+            </div>
+
+            {/* Core Value: Impact Analysis */}
+            <div className="mt-6 bg-gradient-to-br from-red-950/80 to-red-900/60 border-2 border-red-600/50 rounded-xl p-5 max-w-2xl mx-auto shadow-lg shadow-red-900/20">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-2 h-2 rounded-full bg-red-400 animate-pulse"></div>
+                <div className="text-red-300 font-bold uppercase tracking-wider">Impact Analysis</div>
+              </div>
+              <div className="text-xs text-slate-300 mb-3">
+                Match breaking changes to affected code with file and line precision
+              </div>
+              <div className="bg-slate-950/80 rounded-lg p-3 border border-slate-700/50">
+                <div className="font-mono text-xs space-y-2">
+                  <div className="text-red-300 font-semibold">Breaking: DELETE /v1/charges removed</div>
+                  <div className="pl-3 space-y-1 text-slate-400">
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-600">→</span>
+                      <span className="text-avanamy-blue">payments-service/billing.ts</span>
+                      <span className="text-slate-500">:</span>
+                      <span className="text-white">247</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-600">→</span>
+                      <span className="text-avanamy-blue">payments-service/refunds.ts</span>
+                      <span className="text-slate-500">:</span>
+                      <span className="text-white">89</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-600">→</span>
+                      <span className="text-avanamy-purple">checkout-frontend/charges.ts</span>
+                      <span className="text-slate-500">:</span>
+                      <span className="text-white">34</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-center mt-6">
+            <div className="w-px h-8 bg-gradient-to-b from-slate-700 to-transparent"></div>
+          </div>
         </div>
 
-        <div className="flex justify-center gap-6 flex-wrap">
-          {/* Alert */}
-          <div className="bg-emerald-950 border border-emerald-700 rounded-lg p-3 w-40 text-center">
-            <div className="text-emerald-400 font-semibold text-xs mb-1">ALERT</div>
-            <div className="text-xs text-slate-400">Email / Slack / Webhook</div>
+        {/* Stage 3: Outputs */}
+        <div>
+          <div className="flex items-center gap-2 mb-6">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-slate-700"></div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Outputs</span>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-slate-700 to-slate-700"></div>
           </div>
 
-          {/* Dashboard */}
-          <div className="bg-emerald-950 border border-emerald-700 rounded-lg p-3 w-40 text-center">
-            <div className="text-emerald-400 font-semibold text-xs mb-1">DASHBOARD</div>
-            <div className="text-xs text-slate-400">Impact visualization</div>
-          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            {/* Alert */}
+            <div className="bg-emerald-900/30 backdrop-blur border border-emerald-600/40 rounded-lg p-4 text-center hover:border-emerald-500/60 transition-all hover:shadow-lg hover:shadow-emerald-900/20">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+                <div className="text-emerald-400 font-bold text-xs uppercase">Alert</div>
+              </div>
+              <div className="text-xs text-slate-400">Email / Slack / Webhook</div>
+            </div>
 
-          {/* Version History */}
-          <div className="bg-emerald-950 border border-emerald-700 rounded-lg p-3 w-40 text-center">
-            <div className="text-emerald-400 font-semibold text-xs mb-1">HISTORY</div>
-            <div className="text-xs text-slate-400">Full change timeline</div>
-          </div>
+            {/* Dashboard */}
+            <div className="bg-emerald-900/30 backdrop-blur border border-emerald-600/40 rounded-lg p-4 text-center hover:border-emerald-500/60 transition-all hover:shadow-lg hover:shadow-emerald-900/20">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+                <div className="text-emerald-400 font-bold text-xs uppercase">Dashboard</div>
+              </div>
+              <div className="text-xs text-slate-400">Impact visualization</div>
+            </div>
 
-          {/* AI Summary */}
-          <div className="bg-emerald-950 border border-emerald-700 rounded-lg p-3 w-40 text-center">
-            <div className="text-emerald-400 font-semibold text-xs mb-1">AI SUMMARY</div>
-            <div className="text-xs text-slate-400">Claude-generated</div>
+            {/* Version History */}
+            <div className="bg-emerald-900/30 backdrop-blur border border-emerald-600/40 rounded-lg p-4 text-center hover:border-emerald-500/60 transition-all hover:shadow-lg hover:shadow-emerald-900/20">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+                <div className="text-emerald-400 font-bold text-xs uppercase">History</div>
+              </div>
+              <div className="text-xs text-slate-400">Full changelog</div>
+            </div>
+
+            {/* AI Docs */}
+            <div className="bg-emerald-900/30 backdrop-blur border border-emerald-600/40 rounded-lg p-4 text-center hover:border-emerald-500/60 transition-all hover:shadow-lg hover:shadow-emerald-900/20">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+                <div className="text-emerald-400 font-bold text-xs uppercase">AI Docs</div>
+              </div>
+              <div className="text-xs text-slate-400">Generated docs</div>
+            </div>
           </div>
         </div>
 
         {/* Bottom tagline */}
-        <div className="text-center mt-6 pt-6 border-t border-slate-800">
-          <div className="text-slate-500 text-xs">
-            Know exactly what breaks <span className="text-avanamy-purple font-semibold">before</span> production goes down
+        <div className="text-center mt-10 pt-8 border-t border-slate-800/50">
+          <div className="text-slate-400 text-sm">
+            Know exactly what breaks <span className="text-avanamy-green font-semibold">before</span> production goes down
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-50/90 backdrop-blur-md border-b border-slate-200/70">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
       <nav className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link
@@ -53,7 +53,7 @@ export function Header() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200/70 bg-slate-50">
+        <div className="md:hidden border-t border-slate-200 bg-white">
           <div className="px-6 py-4 space-y-4">
             {navLinks.map((link) => (
               <Link

@@ -20,7 +20,7 @@ export default function HowItWorksPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-slate-50 border-b border-slate-200/70">
+      <section className="bg-gradient-to-br from-purple-50/50 via-blue-50/30 to-slate-50 border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
@@ -83,11 +83,11 @@ export default function HowItWorksPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-slate-950 rounded-xl p-6 font-mono text-sm border border-slate-800/80">
+            <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl p-6 font-mono text-sm border border-slate-700 shadow-xl">
               <div className="flex items-center gap-2 text-slate-400 mb-4">
-                <div className="w-3 h-3 rounded-full bg-red-500" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                <div className="w-3 h-3 rounded-full bg-green-500" />
+                <div className="w-3 h-3 rounded-full bg-red-500 shadow-sm" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500 shadow-sm" />
+                <div className="w-3 h-3 rounded-full bg-green-500 shadow-sm" />
               </div>
               <pre className="text-slate-300 overflow-x-auto">
                 <code>{`# Automatic polling configuration
@@ -107,12 +107,12 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step 2: Detect */}
-      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-slate-50">
+      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="order-2 lg:order-1 bg-white/90 rounded-xl border border-slate-200/80 p-5">
+            <div className="order-2 lg:order-1 bg-white rounded-xl border border-slate-200 p-5 shadow-md">
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-gradient-to-br from-red-50 to-red-50/50 border border-red-200 shadow-sm">
                   <AlertTriangle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-red-900 text-sm">
@@ -123,7 +123,7 @@ export default function HowItWorksPage() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-gradient-to-br from-red-50 to-red-50/50 border border-red-200 shadow-sm">
                   <AlertTriangle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-red-900 text-sm">
@@ -134,7 +134,7 @@ export default function HowItWorksPage() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-50 border border-amber-100">
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-gradient-to-br from-amber-50 to-yellow-50/50 border border-amber-200 shadow-sm">
                   <GitCompare className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-amber-900 text-sm">
@@ -212,7 +212,7 @@ export default function HowItWorksPage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-slate-50/70 rounded-xl border border-slate-200/80 p-5">
+            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-md">
               <div className="flex items-center gap-2 text-sm font-medium text-slate-900 mb-4">
                 <FileCode className="h-4 w-4" />
                 Impact Analysis
@@ -264,12 +264,12 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step 4: Alert */}
-      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-slate-50">
+      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="order-2 lg:order-1 bg-white/90 rounded-xl border border-slate-200/80 p-5">
-              <div className="flex items-center gap-3 pb-4 border-b border-slate-200/70 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-avanamy-purple flex items-center justify-center">
+            <div className="order-2 lg:order-1 bg-white rounded-xl border border-slate-200 p-5 shadow-md">
+              <div className="flex items-center gap-3 pb-4 border-b border-slate-200 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-avanamy-purple to-avanamy-purple-dark flex items-center justify-center shadow-sm">
                   <Bell className="h-5 w-5 text-white" />
                 </div>
                 <div>

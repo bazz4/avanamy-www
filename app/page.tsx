@@ -17,8 +17,6 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-slate-50">
-        {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-avanamy-purple/10 via-slate-50 to-white -z-10" />
 
         <div className="max-w-6xl mx-auto px-6 pt-16 pb-16 md:pt-20 md:pb-20">
           <div className="max-w-3xl">
@@ -60,21 +58,25 @@ export default function HomePage() {
       </section>
 
       {/* What's Built Section - Credibility Strip */}
-      <section className="border-b border-slate-200/70 bg-slate-50/60">
+      <section className="border-b border-slate-200/70 bg-gradient-to-b from-white to-slate-50/60">
         <div className="max-w-6xl mx-auto px-6 py-10">
           <p className="text-center text-xs font-mono font-semibold text-slate-500 uppercase tracking-[0.2em] mb-7">
             What Avanamy Does Today
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-7">
             {[
-              { icon: GitCompare, label: "OpenAPI diff & version history" },
-              { icon: Lock, label: "Authenticated API polling" },
-              { icon: Users, label: "Organizations & role-based access" },
-              { icon: FileCode, label: "Impact analysis with file/line refs" },
+              { icon: GitCompare, label: "OpenAPI diff & version history", color: "blue" },
+              { icon: Lock, label: "Authenticated API polling", color: "purple" },
+              { icon: Users, label: "Organizations & role-based access", color: "purple" },
+              { icon: FileCode, label: "Impact analysis with file/line refs", color: "blue" },
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center">
-                <div className="w-11 h-11 rounded-xl bg-white border border-avanamy-blue/30 flex items-center justify-center mb-3">
-                  <item.icon className="h-5 w-5 text-avanamy-purple" />
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${
+                  item.color === 'blue'
+                    ? 'from-blue-50 to-avanamy-blue/10 border border-avanamy-blue/30'
+                    : 'from-purple-50 to-avanamy-purple/10 border border-avanamy-purple/30'
+                } flex items-center justify-center mb-3 shadow-sm`}>
+                  <item.icon className={`h-5 w-5 ${item.color === 'blue' ? 'text-avanamy-blue-dark' : 'text-avanamy-purple'}`} />
                 </div>
                 <p className="text-sm text-slate-700 font-medium">{item.label}</p>
               </div>
@@ -117,9 +119,9 @@ export default function HomePage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="p-5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-avanamy-blue/30 transition-colors shadow-sm"
+                className="p-5 rounded-xl border border-slate-200 bg-white hover:border-red-200 hover:shadow-md hover:shadow-red-50 transition-all group"
               >
-                <p className="font-semibold text-slate-900 text-lg">
+                <p className="font-semibold text-slate-900 text-lg group-hover:text-red-900 transition-colors">
                   &ldquo;{item.quote}&rdquo;
                 </p>
                 <p className="mt-2 text-slate-600 text-sm">{item.detail}</p>
@@ -130,11 +132,11 @@ export default function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 md:py-20 bg-avanamy-purple/6 border-y border-avanamy-purple/15">
+      <section className="py-16 md:py-20 bg-gradient-to-br from-purple-50/50 via-blue-50/30 to-purple-50/50 border-y border-purple-100">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-              How Avanamy works
+              What is Avanamy?
             </h2>
             <p className="mt-3 text-base md:text-lg text-slate-600">
               A pipeline built for change detection, impact mapping, and early alerts.
@@ -172,19 +174,19 @@ export default function HomePage() {
                   "Get notified the moment a breaking change is detected - before it reaches users, deploys, or on-call rotations.",
               },
             ].map((item, i) => (
-              <div key={i} className="relative">
-                <div className="text-6xl font-bold text-avanamy-purple/15 absolute -top-2 -left-2">
+              <div key={i} className="relative group">
+                <div className="text-6xl font-bold text-avanamy-purple/10 group-hover:text-avanamy-purple/20 absolute -top-2 -left-2 transition-colors">
                   {item.step}
                 </div>
-                <div className="relative bg-white/90 rounded-xl border border-slate-200/80 p-5 h-full shadow-sm">
+                <div className="relative bg-white rounded-xl border border-slate-200 p-5 h-full shadow-sm hover:shadow-md hover:border-purple-200 transition-all">
                   <div
                     className={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${
-                      i === 1 ? "bg-avanamy-green/10" : "bg-avanamy-purple/10"
+                      i === 1 ? "bg-gradient-to-br from-emerald-50 to-avanamy-green/10" : "bg-gradient-to-br from-purple-50 to-avanamy-purple/10"
                     }`}
                   >
                     <item.icon
                       className={`h-5 w-5 ${
-                        i === 1 ? "text-avanamy-green" : "text-avanamy-purple"
+                        i === 1 ? "text-avanamy-green-dark" : "text-avanamy-purple"
                       }`}
                     />
                   </div>
@@ -201,7 +203,7 @@ export default function HomePage() {
 
           <div className="mt-10 text-center">
             <Link href="/how-it-works" className="btn-secondary">
-              Learn more about how it works
+              Learn more
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
@@ -214,7 +216,7 @@ export default function HomePage() {
       </section>
 
       {/* Outputs Section */}
-      <section className="py-16 md:py-20 bg-white border-b border-slate-200/70">
+      <section className="py-16 md:py-20 bg-gradient-to-b from-white via-slate-50/40 to-white border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
             <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-3">
@@ -245,19 +247,26 @@ export default function HomePage() {
                   "Targeted alerts routed to the right teams before production is impacted.",
               },
               {
-                title: "Versioned docs",
+                title: "AI-generated docs",
                 description:
-                  "Auto-generated HTML and Markdown docs from specs, stored and diffable.",
+                  "Clean HTML and Markdown documentation generated from your specs with AI assistance.",
               },
-            ].map((item) => (
+            ].map((item, idx) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-avanamy-blue/20 bg-slate-50/70 p-5"
+                className={`rounded-xl border p-5 transition-all hover:shadow-md ${
+                  idx === 3
+                    ? 'border-purple-200 bg-gradient-to-br from-purple-50/50 to-blue-50/30 hover:border-purple-300'
+                    : 'border-avanamy-blue/20 bg-white hover:border-avanamy-blue/40'
+                }`}
               >
                 <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
                   {item.title}
                   {item.title === "Alert signals" && (
-                    <span className="inline-block h-2 w-2 rounded-full bg-avanamy-green" />
+                    <span className="inline-block h-2 w-2 rounded-full bg-avanamy-green animate-pulse" />
+                  )}
+                  {item.title === "AI-generated docs" && (
+                    <span className="text-xs font-normal text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">AI</span>
                   )}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -270,7 +279,7 @@ export default function HomePage() {
       </section>
 
       {/* AI Assist Section */}
-      <section className="py-16 md:py-20 bg-avanamy-purple/6 border-b border-avanamy-purple/15">
+      <section className="py-16 md:py-20 bg-gradient-to-br from-blue-50/40 via-purple-50/30 to-slate-50/40 border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl">
             <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-3">
@@ -280,9 +289,9 @@ export default function HomePage() {
               Documentation and summaries as a bonus
             </h2>
             <p className="mt-3 text-base md:text-lg text-slate-600 leading-relaxed">
-              We also generate clean HTML and Markdown docs from your specs and provide
-              short change summaries so teams have up-to-date references without
-              manual rewrites.
+              Avanamy generates clean HTML and Markdown documentation from your OpenAPI specs
+              and provides AI-generated change summaries. While impact analysis is the core value,
+              having readable, always-current docs is a useful side effect.
             </p>
           </div>
         </div>
@@ -341,9 +350,9 @@ export default function HomePage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="p-5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-avanamy-purple/30 transition-colors"
+                className="p-5 rounded-xl border border-slate-200 bg-white hover:border-avanamy-purple/40 hover:shadow-md transition-all group"
               >
-                <div className="w-10 h-10 rounded-lg bg-avanamy-purple/10 flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-50 to-avanamy-purple/10 flex items-center justify-center mb-4 group-hover:from-purple-100 group-hover:to-avanamy-purple/20 transition-all">
                   <item.icon className="h-5 w-5 text-avanamy-purple" />
                 </div>
                 <h3 className="font-semibold text-slate-900 text-lg mb-2">
