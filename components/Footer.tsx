@@ -4,8 +4,8 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-100 bg-slate-50">
-      <div className="max-w-6xl mx-auto px-6 py-12">
+    <footer className="border-t border-slate-200/70 bg-slate-100/70">
+      <div className="max-w-6xl mx-auto px-6 py-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           {/* Brand */}
           <div>
@@ -13,7 +13,7 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 font-semibold text-lg text-slate-900"
             >
-              <img src="/logo.svg" alt="" width={28} height={28} className="w-7 h-7" />
+              <img src="/avanamy-logo.svg" alt="" width={28} height={28} className="w-7 h-7" />
               Avanamy
             </Link>
             <p className="mt-2 text-sm text-slate-500 max-w-xs">
@@ -25,25 +25,25 @@ export function Footer() {
           <div className="flex flex-wrap gap-x-8 gap-y-4 text-sm">
             <Link
               href="/how-it-works"
-              className="text-slate-600 hover:text-slate-900 transition-colors"
+              className="text-slate-600 hover:text-avanamy-blue transition-colors"
             >
               How It Works
             </Link>
             <Link
               href="/security"
-              className="text-slate-600 hover:text-slate-900 transition-colors"
+              className="text-slate-600 hover:text-avanamy-blue transition-colors"
             >
               Security
             </Link>
             <Link
               href="/request-beta"
-              className="text-slate-600 hover:text-slate-900 transition-colors"
+              className="text-slate-600 hover:text-avanamy-blue transition-colors"
             >
               Request Beta
             </Link>
             <a
               href="mailto:hello@avanamy.com"
-              className="text-slate-600 hover:text-slate-900 transition-colors"
+              className="text-slate-600 hover:text-avanamy-blue transition-colors"
             >
               Contact
             </a>
@@ -51,13 +51,13 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-          <p>© {currentYear} Avanamy. All rights reserved.</p>
+        <div className="mt-8 pt-8 border-t border-slate-300/60 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+          <p>&copy; {currentYear} Avanamy. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-slate-700 transition-colors">
+            <Link href="/privacy" className="hover:text-avanamy-blue transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-slate-700 transition-colors">
+            <Link href="/terms" className="hover:text-avanamy-blue transition-colors">
               Terms of Service
             </Link>
           </div>

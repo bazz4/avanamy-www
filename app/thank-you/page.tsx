@@ -2,28 +2,28 @@ import Link from "next/link";
 import { CheckCircle, ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: "Thank You — Avanamy",
+  title: "Thank You - Avanamy",
   description: "Your beta access request has been received.",
 };
 
 export default function ThankYouPage() {
   return (
-    <section className="min-h-[70vh] flex items-center justify-center">
-      <div className="max-w-xl mx-auto px-6 py-20 text-center">
-        <div className="w-16 h-16 rounded-full bg-avanamy-green/10 flex items-center justify-center mx-auto mb-6">
+    <section className="min-h-[70vh] flex items-center justify-center bg-slate-50 border-b border-slate-200/70">
+      <div className="max-w-xl mx-auto px-6 py-16 text-center">
+        <div className="w-14 h-14 rounded-full bg-avanamy-green/10 flex items-center justify-center mx-auto mb-5">
           <CheckCircle className="h-8 w-8 text-avanamy-green" />
         </div>
         
-        <h1 className="text-3xl md:text-4xl font-bold text-slate-900">
+        <h1 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
           You&apos;re on the list
         </h1>
         
-        <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+        <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
           Thanks for your interest in Avanamy. We&apos;ve received your request
           and will be in touch within 48 hours.
         </p>
         
-        <div className="mt-8 p-6 rounded-xl bg-slate-50 border border-slate-100 text-left">
+        <div className="mt-6 p-5 rounded-xl bg-white/90 border border-slate-200/80 text-left">
           <h2 className="font-semibold text-slate-900 mb-3">
             What happens next?
           </h2>
@@ -43,7 +43,7 @@ export default function ThankYouPage() {
           </ol>
         </div>
         
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/" className="btn-secondary">
             Back to Home
           </Link>

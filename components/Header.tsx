@@ -13,8 +13,8 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-slate-50/90 backdrop-blur-md border-b border-slate-200/70">
+      <nav className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
@@ -30,7 +30,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-slate-600 hover:text-slate-900 font-medium transition-colors"
+              className="text-slate-600 hover:text-avanamy-blue font-medium transition-colors"
             >
               {link.label}
             </Link>
@@ -42,7 +42,7 @@ export function Header() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-slate-600 hover:text-slate-900"
+          className="md:hidden p-2 text-slate-600 hover:text-avanamy-blue"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
@@ -53,13 +53,13 @@ export function Header() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white">
+        <div className="md:hidden border-t border-slate-200/70 bg-slate-50">
           <div className="px-6 py-4 space-y-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block text-slate-600 hover:text-slate-900 font-medium"
+                className="block text-slate-600 hover:text-avanamy-blue font-medium"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.label}

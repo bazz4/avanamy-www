@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "How It Works — Avanamy",
+  title: "How It Works - Avanamy",
   description:
     "Learn how Avanamy detects breaking API changes and shows you exactly which code will break before production.",
 };
@@ -20,15 +20,15 @@ export default function HowItWorksPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-slate-50 border-b border-slate-100">
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
+      <section className="bg-slate-50 border-b border-slate-200/70">
+        <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
               How Avanamy works
             </h1>
-            <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+            <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
               From &ldquo;I hope nothing breaks&rdquo; to &ldquo;I know exactly what
-              breaks&rdquo; — here&apos;s how Avanamy gives you complete visibility
+              breaks&rdquo; - here&apos;s how Avanamy gives you complete visibility
               into your API dependencies.
             </p>
           </div>
@@ -36,11 +36,11 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step 1: Connect */}
-      <section className="py-20 border-b border-slate-100">
+      <section className="py-16 md:py-20 bg-white border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 text-avanamy-purple font-semibold text-sm mb-4">
+              <div className="inline-flex items-center gap-2 text-avanamy-purple/90 font-mono font-semibold text-xs uppercase tracking-[0.2em] mb-4">
                 <span className="w-8 h-8 rounded-full bg-avanamy-purple text-white flex items-center justify-center text-sm font-bold">
                   1
                 </span>
@@ -49,14 +49,14 @@ export default function HowItWorksPage() {
               <h2 className="text-3xl font-bold text-slate-900 mb-4">
                 Upload a spec or poll a live API
               </h2>
-              <p className="text-slate-600 mb-6 leading-relaxed">
+              <p className="text-slate-600 mb-5 leading-relaxed text-sm md:text-base">
                 There are two ways to get your API specs into Avanamy. Choose what
                 works best for your workflow:
               </p>
               <div className="space-y-4">
                 <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
-                    <Upload className="h-5 w-5 text-slate-600" />
+                  <div className="w-10 h-10 rounded-lg bg-slate-100/80 border border-slate-200/80 flex items-center justify-center flex-shrink-0">
+                    <Upload className="h-5 w-5 text-slate-700" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-slate-900">Manual upload</h3>
@@ -67,8 +67,8 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
-                    <LinkIcon className="h-5 w-5 text-slate-600" />
+                  <div className="w-10 h-10 rounded-lg bg-slate-100/80 border border-slate-200/80 flex items-center justify-center flex-shrink-0">
+                    <LinkIcon className="h-5 w-5 text-slate-700" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-slate-900">
@@ -83,7 +83,7 @@ export default function HowItWorksPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-slate-900 rounded-xl p-6 font-mono text-sm">
+            <div className="bg-slate-950 rounded-xl p-6 font-mono text-sm border border-slate-800/80">
               <div className="flex items-center gap-2 text-slate-400 mb-4">
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -107,10 +107,10 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step 2: Detect */}
-      <section className="py-20 border-b border-slate-100 bg-slate-50">
+      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-slate-50">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 lg:order-1 bg-white rounded-xl border border-slate-200 p-6">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="order-2 lg:order-1 bg-white/90 rounded-xl border border-slate-200/80 p-5">
               <div className="space-y-3">
                 <div className="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
                   <AlertTriangle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
@@ -148,7 +148,7 @@ export default function HowItWorksPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2 text-avanamy-purple font-semibold text-sm mb-4">
+              <div className="inline-flex items-center gap-2 text-avanamy-purple/90 font-mono font-semibold text-xs uppercase tracking-[0.2em] mb-4">
                 <span className="w-8 h-8 rounded-full bg-avanamy-purple text-white flex items-center justify-center text-sm font-bold">
                   2
                 </span>
@@ -157,7 +157,7 @@ export default function HowItWorksPage() {
               <h2 className="text-3xl font-bold text-slate-900 mb-4">
                 Know exactly what changed
               </h2>
-              <p className="text-slate-600 mb-6 leading-relaxed">
+              <p className="text-slate-600 mb-5 leading-relaxed text-sm md:text-base">
                 When an API spec changes, Avanamy automatically detects and
                 classifies every difference:
               </p>
@@ -180,11 +180,11 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step 3: Analyze */}
-      <section className="py-20 border-b border-slate-100">
+      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-white">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 text-avanamy-purple font-semibold text-sm mb-4">
+              <div className="inline-flex items-center gap-2 text-avanamy-purple/90 font-mono font-semibold text-xs uppercase tracking-[0.2em] mb-4">
                 <span className="w-8 h-8 rounded-full bg-avanamy-purple text-white flex items-center justify-center text-sm font-bold">
                   3
                 </span>
@@ -193,9 +193,9 @@ export default function HowItWorksPage() {
               <h2 className="text-3xl font-bold text-slate-900 mb-4">
                 See exactly which code breaks
               </h2>
-              <p className="text-slate-600 mb-6 leading-relaxed">
+              <p className="text-slate-600 mb-5 leading-relaxed text-sm md:text-base">
                 This is where Avanamy is different. We don&apos;t just tell you
-                something changed — we scan your connected repositories and show
+                something changed - we scan your connected repositories and show
                 you exactly what&apos;s affected:
               </p>
               <ul className="space-y-3">
@@ -212,7 +212,7 @@ export default function HowItWorksPage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
+            <div className="bg-slate-50/70 rounded-xl border border-slate-200/80 p-5">
               <div className="flex items-center gap-2 text-sm font-medium text-slate-900 mb-4">
                 <FileCode className="h-4 w-4" />
                 Impact Analysis
@@ -229,12 +229,12 @@ export default function HowItWorksPage() {
                   </div>
                   <div className="space-y-2 text-sm font-mono">
                     <div className="flex items-center gap-2 text-slate-700">
-                      <span className="text-slate-400">→</span>
+                      <span className="text-slate-400">-></span>
                       <span>src/billing.ts</span>
                       <span className="text-slate-400">line 245</span>
                     </div>
                     <div className="flex items-center gap-2 text-slate-700">
-                      <span className="text-slate-400">→</span>
+                      <span className="text-slate-400">-></span>
                       <span>src/refunds.ts</span>
                       <span className="text-slate-400">line 89</span>
                     </div>
@@ -251,7 +251,7 @@ export default function HowItWorksPage() {
                   </div>
                   <div className="space-y-2 text-sm font-mono">
                     <div className="flex items-center gap-2 text-slate-700">
-                      <span className="text-slate-400">→</span>
+                      <span className="text-slate-400">-></span>
                       <span>lib/api/charges.ts</span>
                       <span className="text-slate-400">line 34</span>
                     </div>
@@ -264,11 +264,11 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step 4: Alert */}
-      <section className="py-20 border-b border-slate-100 bg-slate-50">
+      <section className="py-16 md:py-20 border-b border-slate-200/70 bg-slate-50">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 lg:order-1 bg-white rounded-xl border border-slate-200 p-6">
-              <div className="flex items-center gap-3 pb-4 border-b border-slate-100 mb-4">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="order-2 lg:order-1 bg-white/90 rounded-xl border border-slate-200/80 p-5">
+              <div className="flex items-center gap-3 pb-4 border-b border-slate-200/70 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-avanamy-purple flex items-center justify-center">
                   <Bell className="h-5 w-5 text-white" />
                 </div>
@@ -279,7 +279,7 @@ export default function HowItWorksPage() {
               </div>
               <div className="space-y-3 text-sm">
                 <p className="font-medium text-slate-900">
-                  🚨 Breaking change detected in Stripe API
+                  ALERT Breaking change detected in Stripe API
                 </p>
                 <p className="text-slate-600">
                   <strong>Change:</strong> DELETE /v1/charges removed
@@ -287,15 +287,15 @@ export default function HowItWorksPage() {
                 <p className="text-slate-600">
                   <strong>Impact:</strong> 3 files in 2 repositories
                 </p>
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-slate-200/70">
                   <a href="#" className="text-avanamy-purple font-medium">
-                    View full impact analysis →
+                    View full impact analysis ->
                   </a>
                 </div>
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2 text-avanamy-purple font-semibold text-sm mb-4">
+              <div className="inline-flex items-center gap-2 text-avanamy-purple/90 font-mono font-semibold text-xs uppercase tracking-[0.2em] mb-4">
                 <span className="w-8 h-8 rounded-full bg-avanamy-purple text-white flex items-center justify-center text-sm font-bold">
                   4
                 </span>
@@ -304,8 +304,8 @@ export default function HowItWorksPage() {
               <h2 className="text-3xl font-bold text-slate-900 mb-4">
                 Know immediately, not after the fact
               </h2>
-              <p className="text-slate-600 mb-6 leading-relaxed">
-                Get notified the moment a breaking change is detected — not when
+              <p className="text-slate-600 mb-5 leading-relaxed text-sm md:text-base">
+                Get notified the moment a breaking change is detected - not when
                 your users start complaining or your on-call gets paged:
               </p>
               <ul className="space-y-3">
@@ -327,17 +327,17 @@ export default function HowItWorksPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
             Ready to stop guessing?
           </h2>
-          <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+          <p className="mt-4 text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
             Join the beta and get complete visibility into how API changes affect
             your codebase.
           </p>
-          <div className="mt-10">
-            <Link href="/request-beta" className="btn-primary text-lg px-8 py-4">
+          <div className="mt-8">
+            <Link href="/request-beta" className="btn-primary text-base px-7 py-3">
               Request Beta Access
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>

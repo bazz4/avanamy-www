@@ -76,13 +76,13 @@ export default function RequestBetaPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-slate-50 border-b border-slate-100">
+      <section className="bg-slate-50 border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
           <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
               Request beta access
             </h1>
-            <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+            <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
               We&apos;re selectively onboarding teams to ensure we can provide a
               great experience. Tell us a bit about your use case and we&apos;ll
               be in touch.
@@ -92,9 +92,12 @@ export default function RequestBetaPage() {
       </section>
 
       {/* Form */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 md:py-20 bg-white border-b border-slate-200/70">
         <div className="max-w-2xl mx-auto px-6">
-          <form onSubmit={handleSubmit} className="space-y-8">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-6 rounded-xl border border-slate-200/80 bg-slate-50/70 p-6 md:p-8"
+          >
             {/* Email */}
             <div>
               <label
@@ -113,7 +116,7 @@ export default function RequestBetaPage() {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-avanamy-purple focus:ring-2 focus:ring-avanamy-purple/20 outline-none transition-colors"
+                className="w-full px-3 py-2.5 rounded-lg border border-slate-200/80 bg-white focus:border-avanamy-purple focus:ring-2 focus:ring-avanamy-purple/20 outline-none transition-colors"
                 placeholder="you@company.com"
               />
             </div>
@@ -135,7 +138,7 @@ export default function RequestBetaPage() {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, company: e.target.value }))
                 }
-                className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-avanamy-purple focus:ring-2 focus:ring-avanamy-purple/20 outline-none transition-colors"
+                className="w-full px-3 py-2.5 rounded-lg border border-slate-200/80 bg-white focus:border-avanamy-purple focus:ring-2 focus:ring-avanamy-purple/20 outline-none transition-colors"
                 placeholder="Acme Inc."
               />
             </div>
@@ -154,7 +157,7 @@ export default function RequestBetaPage() {
                 ].map((option) => (
                   <label
                     key={option.value}
-                    className="flex items-center gap-3 cursor-pointer"
+                    className="flex items-center gap-3 cursor-pointer text-sm"
                   >
                     <input
                       type="checkbox"
@@ -176,7 +179,7 @@ export default function RequestBetaPage() {
                 Where is your code hosted?
               </legend>
               <div className="flex flex-wrap gap-6">
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex items-center gap-3 cursor-pointer text-sm">
                   <input
                     type="checkbox"
                     name="usesGitHub"
@@ -191,7 +194,7 @@ export default function RequestBetaPage() {
                   />
                   <span className="text-slate-700">GitHub</span>
                 </label>
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex items-center gap-3 cursor-pointer text-sm">
                   <input
                     type="checkbox"
                     name="usesGitLab"
@@ -225,7 +228,7 @@ export default function RequestBetaPage() {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, mustHave: e.target.value }))
                 }
-                className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-avanamy-purple focus:ring-2 focus:ring-avanamy-purple/20 outline-none transition-colors resize-none"
+                className="w-full px-3 py-2.5 rounded-lg border border-slate-200/80 bg-white focus:border-avanamy-purple focus:ring-2 focus:ring-avanamy-purple/20 outline-none transition-colors resize-none"
                 placeholder="Tell us about your pain points with API changes..."
               />
               <p className="mt-2 text-sm text-slate-500">
@@ -253,7 +256,7 @@ export default function RequestBetaPage() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-4 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm">
+              <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
                 {error}
               </div>
             )}
@@ -263,7 +266,7 @@ export default function RequestBetaPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full sm:w-auto text-base disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>

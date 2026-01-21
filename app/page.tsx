@@ -15,32 +15,32 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden border-b border-slate-200/70 bg-slate-50">
         {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-50 to-white -z-10" />
-        
-        <div className="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-50 -z-10" />
+
+        <div className="max-w-6xl mx-auto px-6 pt-16 pb-16 md:pt-20 md:pb-20">
           <div className="max-w-3xl">
             {/* Eyebrow */}
-            <p className="text-avanamy-purple font-semibold tracking-wide uppercase text-sm mb-4">
+            <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-4">
               API Dependency Intelligence
             </p>
 
             {/* Headline */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight tracking-tight">
               Catch breaking API changes{" "}
               <span className="text-avanamy-purple">before production does</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl">
               Avanamy monitors your API dependencies, detects breaking changes the
               moment they happen, and shows you exactly which files and lines of
-              code will break — before your users notice.
+              code will break - before your users notice.
             </p>
 
             {/* CTAs */}
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link href="/request-beta" className="btn-primary">
                 Request Beta Access
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -51,7 +51,7 @@ export default function HomePage() {
             </div>
 
             {/* Trust signal */}
-            <p className="mt-8 text-sm text-slate-500">
+            <p className="mt-6 text-sm text-slate-500 max-w-2xl">
               Built for platform teams, integration engineers, and anyone who&apos;s
               been burned by silent API breakage.
             </p>
@@ -60,12 +60,12 @@ export default function HomePage() {
       </section>
 
       {/* What's Built Section - Credibility Strip */}
-      <section className="border-y border-slate-100 bg-slate-50/50">
-        <div className="max-w-6xl mx-auto px-6 py-12">
-          <p className="text-center text-sm font-medium text-slate-500 uppercase tracking-wide mb-8">
+      <section className="border-b border-slate-200/70 bg-white">
+        <div className="max-w-6xl mx-auto px-6 py-10">
+          <p className="text-center text-xs font-mono font-semibold text-slate-500 uppercase tracking-[0.2em] mb-7">
             What Avanamy Does Today
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-7">
             {[
               { icon: GitCompare, label: "OpenAPI diff & version history" },
               { icon: Lock, label: "Authenticated API polling" },
@@ -73,7 +73,7 @@ export default function HomePage() {
               { icon: FileCode, label: "Impact analysis with file/line refs" },
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-3">
+                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center mb-3">
                   <item.icon className="h-5 w-5 text-avanamy-purple" />
                 </div>
                 <p className="text-sm text-slate-700 font-medium">{item.label}</p>
@@ -84,22 +84,22 @@ export default function HomePage() {
       </section>
 
       {/* Problem Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20 bg-slate-50 border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
               The problem with API changes
             </h2>
-            <p className="mt-4 text-lg text-slate-600">
+            <p className="mt-3 text-base md:text-lg text-slate-600">
               You find out an API changed when production breaks. The changelog
               didn&apos;t tell you if <em>your</em> code was affected. Sound familiar?
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-5">
             {[
               {
-                quote: "An API changed — but we didn't know until prod",
+                quote: "An API changed - but we didn't know until prod",
                 detail: "No one reads changelogs. And changelogs don't tell you which of YOUR endpoints are affected.",
               },
               {
@@ -117,7 +117,7 @@ export default function HomePage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="p-6 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors"
+                className="p-5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-avanamy-purple/20 transition-colors shadow-sm"
               >
                 <p className="font-semibold text-slate-900 text-lg">
                   &ldquo;{item.quote}&rdquo;
@@ -130,19 +130,19 @@ export default function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 md:py-28 bg-slate-50">
+      <section className="py-16 md:py-20 bg-white border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
               How Avanamy works
             </h2>
-            <p className="mt-4 text-lg text-slate-600">
+            <p className="mt-3 text-base md:text-lg text-slate-600">
               Four steps from &ldquo;I hope nothing broke&rdquo; to &ldquo;I know exactly
               what breaks.&rdquo;
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 step: "01",
@@ -170,14 +170,14 @@ export default function HomePage() {
                 icon: Bell,
                 title: "Alert before prod",
                 description:
-                  "Get notified the moment a breaking change is detected — before it reaches users, deploys, or on-call rotations.",
+                  "Get notified the moment a breaking change is detected - before it reaches users, deploys, or on-call rotations.",
               },
             ].map((item, i) => (
               <div key={i} className="relative">
-                <div className="text-6xl font-bold text-slate-100 absolute -top-2 -left-2">
+                <div className="text-6xl font-bold text-avanamy-purple/10 absolute -top-2 -left-2">
                   {item.step}
                 </div>
-                <div className="relative bg-white rounded-xl border border-slate-200 p-6 h-full">
+                <div className="relative bg-slate-50/70 rounded-xl border border-slate-200/80 p-5 h-full">
                   <div className="w-10 h-10 rounded-lg bg-avanamy-purple/10 flex items-center justify-center mb-4">
                     <item.icon className="h-5 w-5 text-avanamy-purple" />
                   </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link href="/how-it-works" className="btn-secondary">
               Learn more about how it works
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -201,19 +201,112 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Differentiators Section */}
-      <section className="py-20 md:py-28">
+      {/* System Diagram Section */}
+      <section className="py-16 md:py-20 bg-slate-50 border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-4">
+                System Diagram
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+                From spec to impact in one pipeline
+              </h2>
+              <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+                Avanamy connects to your specs and repos, runs diffs and impact analysis,
+                and delivers concrete outputs engineers can act on.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200/80 bg-white/90 p-6">
+              <div className="flex flex-col gap-3 text-sm">
+                {[
+                  "OpenAPI specs (upload or poll)",
+                  "Versioned diffs and change classification",
+                  "Repo scan + code impact mapping",
+                  "Alerts, reports, and updated docs",
+                ].map((label, index) => (
+                  <div key={label} className="flex flex-col items-center">
+                    <div className="w-full rounded-lg border border-slate-200/80 bg-slate-50 px-4 py-2.5 text-slate-700 font-mono text-xs">
+                      {label}
+                    </div>
+                    {index < 3 && (
+                      <div className="text-avanamy-blue text-xs mt-2">|</div>
+                    )}
+                    {index < 3 && (
+                      <div className="text-avanamy-blue text-xs">v</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Outputs Section */}
+      <section className="py-16 md:py-20 bg-white border-b border-slate-200/70">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="max-w-3xl mb-10">
+            <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-3">
+              Concrete Outputs
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              What teams get from Avanamy
+            </h2>
+            <p className="mt-3 text-base md:text-lg text-slate-600">
+              Clear, actionable artifacts - not just alerts.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                title: "Diff reports",
+                description:
+                  "Versioned diffs with breaking vs non-breaking classification and concise summaries.",
+              },
+              {
+                title: "Impact maps",
+                description:
+                  "Exact file and line references across your repos for every affected endpoint.",
+              },
+              {
+                title: "Alert signals",
+                description:
+                  "Targeted alerts routed to the right teams before production is impacted.",
+              },
+              {
+                title: "Versioned docs",
+                description:
+                  "Auto-generated HTML and Markdown docs from specs, stored and diffable.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-5"
+              >
+                <h3 className="font-semibold text-slate-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Differentiators Section */}
+      <section className="py-16 md:py-20 bg-slate-50 border-b border-slate-200/70">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
               Why Avanamy is different
             </h2>
-            <p className="mt-4 text-lg text-slate-600">
-              Not just &ldquo;something changed&rdquo; — we show you what breaks and where.
+            <p className="mt-3 text-base md:text-lg text-slate-600">
+              Not just &ldquo;something changed&rdquo; - we show you what breaks and where.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 icon: FileCode,
@@ -237,7 +330,7 @@ export default function HomePage() {
                 icon: Lock,
                 title: "Works with private APIs",
                 description:
-                  "Authenticated polling means you can monitor internal APIs, not just public ones. API keys, bearer tokens, basic auth — all supported.",
+                  "Authenticated polling means you can monitor internal APIs, not just public ones. API keys, bearer tokens, basic auth - all supported.",
               },
               {
                 icon: Users,
@@ -254,7 +347,7 @@ export default function HomePage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="p-6 rounded-xl border border-slate-200 bg-white hover:border-avanamy-purple/30 transition-colors"
+                className="p-5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-avanamy-purple/30 transition-colors"
               >
                 <div className="w-10 h-10 rounded-lg bg-avanamy-purple/10 flex items-center justify-center mb-4">
                   <item.icon className="h-5 w-5 text-avanamy-purple" />
@@ -272,19 +365,19 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-28 bg-slate-900">
+      <section className="py-16 md:py-20 bg-slate-950 border-t border-slate-800">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white">
             Stop finding out about API breaks in production
           </h2>
-          <p className="mt-4 text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="mt-4 text-base md:text-lg text-slate-300 max-w-2xl mx-auto">
             Join the beta and be the first to know when your API dependencies
-            change — with exact impact analysis for your codebase.
+            change - with exact impact analysis for your codebase.
           </p>
-          <div className="mt-10">
+          <div className="mt-8">
             <Link
               href="/request-beta"
-              className="inline-flex items-center justify-center px-8 py-4 bg-avanamy-purple text-white font-semibold rounded-lg hover:bg-avanamy-purple-dark transition-colors text-lg"
+              className="btn-primary text-base px-7 py-3 focus-visible:ring-offset-slate-950"
             >
               Request Beta Access
               <ArrowRight className="ml-2 h-5 w-5" />

@@ -24,7 +24,7 @@
 @layer components {
   /* Primary button */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 
+    @apply inline-flex items-center justify-center px-5 py-2.5
            bg-avanamy-purple text-white font-semibold rounded-lg
            hover:bg-avanamy-purple-dark transition-colors duration-200
            focus:outline-none focus-visible:ring-2 focus-visible:ring-avanamy-purple focus-visible:ring-offset-2;
@@ -32,16 +32,16 @@
 
   /* Secondary button */
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 
-           bg-white text-slate-900 font-semibold rounded-lg
-           border border-slate-200 hover:border-slate-300 hover:bg-slate-50
+    @apply inline-flex items-center justify-center px-5 py-2.5
+           bg-slate-100/80 text-slate-900 font-semibold rounded-lg
+           border border-slate-200/80 hover:border-slate-300 hover:bg-slate-200/60
            transition-colors duration-200
            focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2;
   }
 
   /* Ghost button */
   .btn-ghost {
-    @apply inline-flex items-center justify-center px-6 py-3 
+    @apply inline-flex items-center justify-center px-4 py-2 
            text-slate-600 font-medium rounded-lg
            hover:text-slate-900 hover:bg-slate-100
            transition-colors duration-200
