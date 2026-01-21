@@ -10,6 +10,7 @@ import {
   Lock,
   History,
 } from "lucide-react";
+import AvanamyArchitectureDiagram from "@/components/architecture-diagram";
 
 export default function HomePage() {
   return (
@@ -17,7 +18,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-slate-50">
         {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-50 -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-avanamy-purple/10 via-slate-50 to-white -z-10" />
 
         <div className="max-w-6xl mx-auto px-6 pt-16 pb-16 md:pt-20 md:pb-20">
           <div className="max-w-3xl">
@@ -34,9 +35,9 @@ export default function HomePage() {
 
             {/* Subheadline */}
             <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Avanamy monitors your API dependencies, detects breaking changes the
-              moment they happen, and shows you exactly which files and lines of
-              code will break - before your users notice.
+              Avanamy diffs every versioned API change and maps it to the exact
+              files and lines in your repos, so teams fix issues before production
+              incidents.
             </p>
 
             {/* CTAs */}
@@ -52,15 +53,14 @@ export default function HomePage() {
 
             {/* Trust signal */}
             <p className="mt-6 text-sm text-slate-500 max-w-2xl">
-              Built for platform teams, integration engineers, and anyone who&apos;s
-              been burned by silent API breakage.
+              Built for teams managing production APIs and real change workflows.
             </p>
           </div>
         </div>
       </section>
 
       {/* What's Built Section - Credibility Strip */}
-      <section className="border-b border-slate-200/70 bg-white">
+      <section className="border-b border-slate-200/70 bg-slate-50/60">
         <div className="max-w-6xl mx-auto px-6 py-10">
           <p className="text-center text-xs font-mono font-semibold text-slate-500 uppercase tracking-[0.2em] mb-7">
             What Avanamy Does Today
@@ -73,7 +73,7 @@ export default function HomePage() {
               { icon: FileCode, label: "Impact analysis with file/line refs" },
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center">
-                <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center mb-3">
+                <div className="w-11 h-11 rounded-xl bg-white border border-avanamy-blue/30 flex items-center justify-center mb-3">
                   <item.icon className="h-5 w-5 text-avanamy-purple" />
                 </div>
                 <p className="text-sm text-slate-700 font-medium">{item.label}</p>
@@ -117,7 +117,7 @@ export default function HomePage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="p-5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-avanamy-purple/20 transition-colors shadow-sm"
+                className="p-5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-avanamy-blue/30 transition-colors shadow-sm"
               >
                 <p className="font-semibold text-slate-900 text-lg">
                   &ldquo;{item.quote}&rdquo;
@@ -130,15 +130,14 @@ export default function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 md:py-20 bg-white border-b border-slate-200/70">
+      <section className="py-16 md:py-20 bg-avanamy-purple/6 border-y border-avanamy-purple/15">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
               How Avanamy works
             </h2>
             <p className="mt-3 text-base md:text-lg text-slate-600">
-              Four steps from &ldquo;I hope nothing broke&rdquo; to &ldquo;I know exactly
-              what breaks.&rdquo;
+              A pipeline built for change detection, impact mapping, and early alerts.
             </p>
           </div>
 
@@ -156,7 +155,7 @@ export default function HomePage() {
                 icon: GitCompare,
                 title: "Detect changes",
                 description:
-                  "We automatically detect breaking vs non-breaking changes, with AI-generated summaries of what changed and why it matters.",
+                  "We classify breaking vs non-breaking changes and summarize what changed.",
               },
               {
                 step: "03",
@@ -174,12 +173,20 @@ export default function HomePage() {
               },
             ].map((item, i) => (
               <div key={i} className="relative">
-                <div className="text-6xl font-bold text-avanamy-purple/10 absolute -top-2 -left-2">
+                <div className="text-6xl font-bold text-avanamy-purple/15 absolute -top-2 -left-2">
                   {item.step}
                 </div>
-                <div className="relative bg-slate-50/70 rounded-xl border border-slate-200/80 p-5 h-full">
-                  <div className="w-10 h-10 rounded-lg bg-avanamy-purple/10 flex items-center justify-center mb-4">
-                    <item.icon className="h-5 w-5 text-avanamy-purple" />
+                <div className="relative bg-white/90 rounded-xl border border-slate-200/80 p-5 h-full shadow-sm">
+                  <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${
+                      i === 1 ? "bg-avanamy-green/10" : "bg-avanamy-purple/10"
+                    }`}
+                  >
+                    <item.icon
+                      className={`h-5 w-5 ${
+                        i === 1 ? "text-avanamy-green" : "text-avanamy-purple"
+                      }`}
+                    />
                   </div>
                   <h3 className="font-semibold text-slate-900 text-lg mb-2">
                     {item.title}
@@ -202,45 +209,8 @@ export default function HomePage() {
       </section>
 
       {/* System Diagram Section */}
-      <section className="py-16 md:py-20 bg-slate-50 border-b border-slate-200/70">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-4">
-                System Diagram
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-                From spec to impact in one pipeline
-              </h2>
-              <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
-                Avanamy connects to your specs and repos, runs diffs and impact analysis,
-                and delivers concrete outputs engineers can act on.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white/90 p-6">
-              <div className="flex flex-col gap-3 text-sm">
-                {[
-                  "OpenAPI specs (upload or poll)",
-                  "Versioned diffs and change classification",
-                  "Repo scan + code impact mapping",
-                  "Alerts, reports, and updated docs",
-                ].map((label, index) => (
-                  <div key={label} className="flex flex-col items-center">
-                    <div className="w-full rounded-lg border border-slate-200/80 bg-slate-50 px-4 py-2.5 text-slate-700 font-mono text-xs">
-                      {label}
-                    </div>
-                    {index < 3 && (
-                      <div className="text-avanamy-blue text-xs mt-2">|</div>
-                    )}
-                    {index < 3 && (
-                      <div className="text-avanamy-blue text-xs">v</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+      <section className="border-b border-slate-800">
+        <AvanamyArchitectureDiagram />
       </section>
 
       {/* Outputs Section */}
@@ -254,7 +224,7 @@ export default function HomePage() {
               What teams get from Avanamy
             </h2>
             <p className="mt-3 text-base md:text-lg text-slate-600">
-              Clear, actionable artifacts - not just alerts.
+              Clear, actionable artifacts - not just notifications.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -282,14 +252,38 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-5"
+                className="rounded-xl border border-avanamy-blue/20 bg-slate-50/70 p-5"
               >
-                <h3 className="font-semibold text-slate-900 mb-2">{item.title}</h3>
+                <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  {item.title}
+                  {item.title === "Alert signals" && (
+                    <span className="inline-block h-2 w-2 rounded-full bg-avanamy-green" />
+                  )}
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   {item.description}
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AI Assist Section */}
+      <section className="py-16 md:py-20 bg-avanamy-purple/6 border-b border-avanamy-purple/15">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="max-w-3xl">
+            <p className="text-avanamy-purple/90 font-mono font-semibold tracking-[0.2em] uppercase text-xs mb-3">
+              AI Assist
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              Documentation and summaries as a bonus
+            </h2>
+            <p className="mt-3 text-base md:text-lg text-slate-600 leading-relaxed">
+              We also generate clean HTML and Markdown docs from your specs and provide
+              short change summaries so teams have up-to-date references without
+              manual rewrites.
+            </p>
           </div>
         </div>
       </section>
