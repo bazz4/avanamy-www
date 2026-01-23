@@ -16,7 +16,7 @@ export default function TermsPage() {
               Terms of service will be published before public launch. For questions,
               please contact us at{" "}
               <a
-                href="mailto:legal@avanamy.com"
+                href="mailto:hello@avanamy.com"
                 className="text-avanamy-purple hover:underline"
               >
                 legal@avanamy.com

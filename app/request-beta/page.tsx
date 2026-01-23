@@ -43,9 +43,8 @@ export default function RequestBetaPage() {
     setIsSubmitting(true);
 
     try {
-      // For now, using Formspree. Replace FORM_ID with your actual Formspree form ID
-      // Or replace this entire block with a call to your avanamy-backend
-      const response = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+      // Call to avanamy-backend
+      const response = await fetch(process.env.NEXT_PUBLIC_API_URL + "/api/beta-requests", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -53,11 +52,10 @@ export default function RequestBetaPage() {
         body: JSON.stringify({
           email: formData.email,
           company: formData.company,
-          apiTypes: formData.apiTypes.join(", "),
-          usesGitHub: formData.usesGitHub,
-          usesGitLab: formData.usesGitLab,
-          mustHave: formData.mustHave,
-          submittedAt: new Date().toISOString(),
+          api_types: formData.apiTypes.join(", "),
+          uses_github: formData.usesGitHub,
+          uses_gitlab: formData.usesGitLab,
+          must_have: formData.mustHave,
         }),
       });
 

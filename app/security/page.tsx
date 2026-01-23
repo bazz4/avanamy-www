@@ -189,7 +189,7 @@ export default function SecurityPage() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="mailto:security@avanamy.com"
+              href="mailto:hello@avanamy.com"
               className="btn-primary text-base px-7 py-3 focus-visible:ring-offset-slate-950"
             >
               Contact Security Team

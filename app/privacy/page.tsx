@@ -20,7 +20,7 @@ export default function PrivacyPage() {
               </a>{" "}
               or contact us at{" "}
               <a
-                href="mailto:privacy@avanamy.com"
+                href="mailto:hello@avanamy.com"
                 className="text-avanamy-purple hover:underline"
               >
                 privacy@avanamy.com
