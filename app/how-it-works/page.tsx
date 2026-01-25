@@ -229,12 +229,12 @@ export default function HowItWorksPage() {
                   </div>
                   <div className="space-y-2 text-sm font-mono">
                     <div className="flex items-center gap-2 text-slate-700">
-                      <span className="text-slate-400">-></span>
+                      <span className="text-slate-400">{'->'}</span>
                       <span>src/billing.ts</span>
                       <span className="text-slate-400">line 245</span>
                     </div>
                     <div className="flex items-center gap-2 text-slate-700">
-                      <span className="text-slate-400">-></span>
+                      <span className="text-slate-400">{'->'}</span>
                       <span>src/refunds.ts</span>
                       <span className="text-slate-400">line 89</span>
                     </div>
@@ -251,7 +251,7 @@ export default function HowItWorksPage() {
                   </div>
                   <div className="space-y-2 text-sm font-mono">
                     <div className="flex items-center gap-2 text-slate-700">
-                      <span className="text-slate-400">-></span>
+                      <span className="text-slate-400">{'->'}</span>
                       <span>lib/api/charges.ts</span>
                       <span className="text-slate-400">line 34</span>
                     </div>
@@ -289,7 +289,7 @@ export default function HowItWorksPage() {
                 </p>
                 <div className="pt-3 border-t border-slate-200/70">
                   <a href="#" className="text-avanamy-purple font-medium">
-                    View full impact analysis ->
+                    View full impact analysis {'->'}
                   </a>
                 </div>
               </div>
